@@ -37,6 +37,9 @@ namespace NINA.Profile.Interfaces {
         int NumberOfAttempts { get; set; }
         string AspsLocation { get; set; }
         string ASTAPLocation { get; set; }
+        string SeizaLocation { get; set; }
+        string SeizaCatalogPath { get; set; }
+        string SeizaIndexPath { get; set; }
         int DownSampleFactor { get; set; }
         int MaxObjects { get; set; }
         bool Sync { get; set; }

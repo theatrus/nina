@@ -61,6 +61,7 @@ namespace NINA.PlateSolving {
                 PlateSolverEnum.ASPS => new AllSkyPlateSolver(plateSolveSettings.AspsLocation),
                 PlateSolverEnum.TSX_IMAGELINK => new TheSkyXImageLinkSolver(plateSolveSettings.TheSkyXHost, plateSolveSettings.TheSkyXPort),
                 PlateSolverEnum.PINPONT => new Dc3PinPointSolver(plateSolveSettings),
+                PlateSolverEnum.SEIZA => new SeizaSolver(plateSolveSettings.SeizaLocation, plateSolveSettings.SeizaCatalogPath, plateSolveSettings.SeizaIndexPath),
                 _ => new ASTAPSolver(plateSolveSettings.ASTAPLocation),
             };
         }
@@ -76,6 +77,7 @@ namespace NINA.PlateSolving {
                 BlindSolverEnum.PLATESOLVE3 => PlateSolverEnum.PLATESOLVE3,
                 BlindSolverEnum.ASPS => PlateSolverEnum.ASPS,
                 BlindSolverEnum.PINPOINT => PlateSolverEnum.PINPONT,
+                BlindSolverEnum.SEIZA => PlateSolverEnum.SEIZA,
                 _ => PlateSolverEnum.ASTAP
             };
 

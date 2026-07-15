@@ -37,5 +37,8 @@ namespace NINA.Core.Enum {
 
         [Description("LblPinPoint")]
         PINPOINT,
+
+        [Description("LblSeiza")]
+        SEIZA,
     }
 }

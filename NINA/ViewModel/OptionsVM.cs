@@ -321,7 +321,7 @@ namespace NINA.ViewModel {
                         Elevation = loc.Elevation;
                         Notification.ShowSuccess(string.Format(Loc.Instance["LblPlanetariumCoordsOk"], s.Name));
                     }
-                } catch(OperationCanceledException) { 
+                } catch (OperationCanceledException) {
                 } catch (PlanetariumFailedToConnect ex) {
                     Logger.Error($"Unable to connect to {s.Name}", ex);
                     Notification.ShowError(string.Format(Loc.Instance["LblPlanetariumFailedToConnect"], s.Name));
@@ -490,7 +490,7 @@ namespace NINA.ViewModel {
             var dialog = new OpenFolderDialog();
             dialog.InitialDirectory = profileService.ActiveProfile.PlateSolveSettings.CygwinLocation;
 
-            if(dialog.ShowDialog() == true) {
+            if (dialog.ShowDialog() == true) {
                 ActiveProfile.PlateSolveSettings.CygwinLocation = dialog.FolderName;
             }
 
@@ -521,6 +521,27 @@ namespace NINA.ViewModel {
             var dialog = GetFilteredFileDialog(profileService.ActiveProfile.PlateSolveSettings.ASTAPLocation, "astap.exe", "ASTAP|astap.exe");
             if (dialog.ShowDialog() == true) {
                 ActiveProfile.PlateSolveSettings.ASTAPLocation = dialog.FileName;
+            }
+        }
+        [RelayCommand]
+        private void OpenSeizaFileDiag(object o) {
+            var dialog = GetFilteredFileDialog(profileService.ActiveProfile.PlateSolveSettings.SeizaLocation, "seiza.exe", "Seiza|seiza.exe");
+            if (dialog.ShowDialog() == true) {
+                ActiveProfile.PlateSolveSettings.SeizaLocation = dialog.FileName;
+            }
+        }
+        [RelayCommand]
+        private void OpenSeizaCatalogFileDiag(object o) {
+            var dialog = GetFilteredFileDialog(profileService.ActiveProfile.PlateSolveSettings.SeizaCatalogPath, "stars.bin", "Seiza star catalog|*.bin|All files|*.*");
+            if (dialog.ShowDialog() == true) {
+                ActiveProfile.PlateSolveSettings.SeizaCatalogPath = dialog.FileName;
+            }
+        }
+        [RelayCommand]
+        private void OpenSeizaIndexFileDiag(object o) {
+            var dialog = GetFilteredFileDialog(profileService.ActiveProfile.PlateSolveSettings.SeizaIndexPath, "blind.idx", "Seiza blind index|*.idx|All files|*.*");
+            if (dialog.ShowDialog() == true) {
+                ActiveProfile.PlateSolveSettings.SeizaIndexPath = dialog.FileName;
             }
         }
         [RelayCommand]
@@ -666,7 +687,7 @@ namespace NINA.ViewModel {
             get => familyTypeface;
             set {
                 familyTypeface = value;
-                if(familyTypeface != null) {
+                if (familyTypeface != null) {
                     FontStretch = familyTypeface.Stretch;
                     FontStyle = familyTypeface.Style;
                     FontWeight = familyTypeface.Weight;

@@ -42,6 +42,9 @@ namespace NINA.Core.Enum {
         TSX_IMAGELINK,
 
         [Description("LblPinPoint")]
-        PINPONT
+        PINPONT,
+
+        [Description("LblSeiza")]
+        SEIZA
     }
 }

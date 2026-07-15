@@ -40,6 +40,9 @@ namespace NINA.Test.PlateSolving {
             settings.Object.PS3Location = @"C:\Solver\PlateSolve3.exe";
             settings.Object.AspsLocation = @"C:\Solver\asps.exe";
             settings.Object.ASTAPLocation = @"C:\Solver\astap.exe";
+            settings.Object.SeizaLocation = @"C:\Solver\seiza.exe";
+            settings.Object.SeizaCatalogPath = @"C:\Solver\stars.bin";
+            settings.Object.SeizaIndexPath = @"C:\Solver\blind.idx";
             settings.Object.TheSkyXHost = "127.0.0.1";
             settings.Object.TheSkyXPort = 3040;
             settings.Object.PinPointCatalogType = Dc3PoinPointCatalogEnum.ppUCAC4;
@@ -54,6 +57,7 @@ namespace NINA.Test.PlateSolving {
             yield return new TestCaseData(PlateSolverEnum.ASTAP, typeof(ASTAPSolver));
             yield return new TestCaseData(PlateSolverEnum.TSX_IMAGELINK, typeof(TheSkyXImageLinkSolver));
             yield return new TestCaseData(PlateSolverEnum.PINPONT, typeof(Dc3PinPointSolver));
+            yield return new TestCaseData(PlateSolverEnum.SEIZA, typeof(SeizaSolver));
         }
 
         private static IEnumerable<TestCaseData> BlindSolverCases() {
@@ -63,6 +67,7 @@ namespace NINA.Test.PlateSolving {
             yield return new TestCaseData(BlindSolverEnum.ASPS, typeof(AllSkyPlateSolver));
             yield return new TestCaseData(BlindSolverEnum.ASTAP, typeof(ASTAPSolver));
             yield return new TestCaseData(BlindSolverEnum.PINPOINT, typeof(Dc3PinPointSolver));
+            yield return new TestCaseData(BlindSolverEnum.SEIZA, typeof(SeizaSolver));
         }
 
         /// <summary>

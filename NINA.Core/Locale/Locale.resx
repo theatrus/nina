@@ -273,6 +273,18 @@ Should the Application try to recover from the error? (Can lead to unexpected be
   <data name="LblASTAPShort" xml:space="preserve">
     <value>ASTAP</value>
   </data>
+  <data name="LblSeiza" xml:space="preserve">
+    <value>Seiza</value>
+  </data>
+  <data name="LblSeizaLocation" xml:space="preserve">
+    <value>Seiza Location</value>
+  </data>
+  <data name="LblSeizaCatalog" xml:space="preserve">
+    <value>Star Catalog</value>
+  </data>
+  <data name="LblSeizaBlindIndex" xml:space="preserve">
+    <value>Blind Index (optional)</value>
+  </data>
   <data name="LblAstrometry" xml:space="preserve">
     <value>Astrometry</value>
   </data>

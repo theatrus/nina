@@ -14,6 +14,7 @@ namespace NINA.View.Options {
         public DataTemplate Platesolve2Template { get; set; }
         public DataTemplate Platesolve3Template { get; set; }
         public DataTemplate ASTAPTemplate { get; set; }
+        public DataTemplate SeizaTemplate { get; set; }
         public DataTemplate ASPSTemplate { get; set; }
         public DataTemplate PinpointTemplate { get; set; }
         public DataTemplate TSXTemplate { get; set; }
@@ -29,6 +30,8 @@ namespace NINA.View.Options {
                 return Platesolve3Template;
             } else if ((item is PlateSolverEnum.ASTAP) || (item is BlindSolverEnum.ASTAP)) {
                 return ASTAPTemplate;
+            } else if ((item is PlateSolverEnum.SEIZA) || (item is BlindSolverEnum.SEIZA)) {
+                return SeizaTemplate;
             } else if ((item is PlateSolverEnum.ASPS) || (item is BlindSolverEnum.ASPS)) {
                 return ASPSTemplate;
             } else if ((item is PlateSolverEnum.PINPONT) || (item is BlindSolverEnum.PINPOINT)) {

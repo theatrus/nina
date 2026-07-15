@@ -67,6 +67,13 @@ namespace NINA.Profile {
                  ? defaultASTAPLocation
                  : string.Empty;
 
+            var defaultSeizaLocation = Environment.ExpandEnvironmentVariables(@"%programfiles%\Seiza\seiza.exe");
+            seizaLocation = File.Exists(defaultSeizaLocation)
+                ? defaultSeizaLocation
+                : string.Empty;
+            seizaCatalogPath = string.Empty;
+            seizaIndexPath = string.Empty;
+
             _theSkyXHost = "localhost";
             _theSkyXPort = 3040;
 
@@ -300,6 +307,45 @@ namespace NINA.Profile {
             set {
                 if (aSTAPLocation != value) {
                     aSTAPLocation = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        private string seizaLocation;
+
+        [DataMember]
+        public string SeizaLocation {
+            get => Environment.ExpandEnvironmentVariables(seizaLocation);
+            set {
+                if (seizaLocation != value) {
+                    seizaLocation = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        private string seizaCatalogPath;
+
+        [DataMember]
+        public string SeizaCatalogPath {
+            get => Environment.ExpandEnvironmentVariables(seizaCatalogPath);
+            set {
+                if (seizaCatalogPath != value) {
+                    seizaCatalogPath = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        private string seizaIndexPath;
+
+        [DataMember]
+        public string SeizaIndexPath {
+            get => Environment.ExpandEnvironmentVariables(seizaIndexPath);
+            set {
+                if (seizaIndexPath != value) {
+                    seizaIndexPath = value;
                     RaisePropertyChanged();
                 }
             }

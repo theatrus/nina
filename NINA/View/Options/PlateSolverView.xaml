@@ -797,6 +797,132 @@
                     </StackPanel>
                 </DataTemplate>
 
+                <DataTemplate x:Key="SeizaTemplate">
+                    <StackPanel
+                        DataContext="{Binding DataContext.ActiveProfile.PlateSolveSettings, ElementName=UC}"
+                        Grid.IsSharedSizeScope="True"
+                        Orientation="Vertical">
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Seiza_Label" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="{ns:Loc LblSeizaLocation}" />
+                            <TextBox Grid.Column="1" MinWidth="130" Margin="5,0,0,0">
+                                <TextBox.Text>
+                                    <Binding Path="SeizaLocation" UpdateSourceTrigger="LostFocus">
+                                        <Binding.ValidationRules>
+                                            <rules:FileExistsRule />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                            <Button
+                                Grid.Column="2"
+                                Width="40"
+                                Height="20"
+                                Margin="5,0,0,0"
+                                Command="{Binding DataContext.OpenSeizaFileDiagCommand, ElementName=UC}">
+                                <Path
+                                    Margin="12,10,12,0"
+                                    Data="{StaticResource DotsSVG}"
+                                    Fill="{StaticResource ButtonForegroundBrush}"
+                                    Stretch="Uniform"
+                                    UseLayoutRounding="True" />
+                            </Button>
+                        </Grid>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Seiza_Label" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="{ns:Loc LblSeizaCatalog}" />
+                            <TextBox Grid.Column="1" MinWidth="130" Margin="5,0,0,0">
+                                <TextBox.Text>
+                                    <Binding Path="SeizaCatalogPath" UpdateSourceTrigger="LostFocus">
+                                        <Binding.ValidationRules>
+                                            <rules:FileExistsRule />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                            <Button
+                                Grid.Column="2"
+                                Width="40"
+                                Height="20"
+                                Margin="5,0,0,0"
+                                Command="{Binding DataContext.OpenSeizaCatalogFileDiagCommand, ElementName=UC}">
+                                <Path
+                                    Margin="12,10,12,0"
+                                    Data="{StaticResource DotsSVG}"
+                                    Fill="{StaticResource ButtonForegroundBrush}"
+                                    Stretch="Uniform"
+                                    UseLayoutRounding="True" />
+                            </Button>
+                        </Grid>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Seiza_Label" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="{ns:Loc LblSeizaBlindIndex}" />
+                            <TextBox
+                                Grid.Column="1"
+                                MinWidth="130"
+                                Margin="5,0,0,0"
+                                Text="{Binding SeizaIndexPath, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Grid.Column="2"
+                                Width="40"
+                                Height="20"
+                                Margin="5,0,0,0"
+                                Command="{Binding DataContext.OpenSeizaIndexFileDiagCommand, ElementName=UC}">
+                                <Path
+                                    Margin="12,10,12,0"
+                                    Data="{StaticResource DotsSVG}"
+                                    Fill="{StaticResource ButtonForegroundBrush}"
+                                    Stretch="Uniform"
+                                    UseLayoutRounding="True" />
+                            </Button>
+                        </Grid>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Seiza_Label" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="{ns:Loc LblSearchRadius}" />
+                            <TextBox Grid.Column="1" MinWidth="55" Margin="5,0,0,0" HorizontalAlignment="Left">
+                                <TextBox.Text>
+                                    <Binding Path="SearchRadius" UpdateSourceTrigger="LostFocus">
+                                        <Binding.ValidationRules>
+                                            <rules:GreaterZeroRule />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </Grid>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Seiza_Label" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="{ns:Loc LblMaxObjects}" />
+                            <TextBox Grid.Column="1" MinWidth="55" Margin="5,0,0,0" HorizontalAlignment="Left">
+                                <TextBox.Text>
+                                    <Binding Path="MaxObjects" UpdateSourceTrigger="LostFocus">
+                                        <Binding.ValidationRules>
+                                            <rules:GreaterZeroRule />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </Grid>
+                    </StackPanel>
+                </DataTemplate>
+
                 <DataTemplate x:Key="TSXTemplate">
                     <StackPanel
                         DataContext="{Binding DataContext.ActiveProfile.PlateSolveSettings, ElementName=UC}"
@@ -1010,6 +1136,7 @@
                     PinpointTemplate="{StaticResource PinpointTemplate}"
                     Platesolve2Template="{StaticResource Platesolve2Template}"
                     Platesolve3Template="{StaticResource Platesolve3Template}"
+                    SeizaTemplate="{StaticResource SeizaTemplate}"
                     TSXTemplate="{StaticResource TSXTemplate}" />
             </Grid.Resources>
             <GroupBox Margin="0,10,0,0" Header="{ns:Loc LblPlateSolveSettings}">
